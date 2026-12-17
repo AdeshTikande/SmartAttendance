@@ -172,14 +172,23 @@ def take_attendance(request):
 
     if request.user.is_superuser:
         teacher = Teacher.objects.first()
+        subjects = (
+            Subject.objects.filter(department=teacher.department)
+            if teacher else Subject.objects.none()
+        )
     else:
         teacher = get_object_or_404(Teacher, user=request.user)
         subjects = Subject.objects.filter(department=teacher.department)
 
+    if request.method == 'POST' and teacher is None:
+        messages.error(
+            request,
+            'Create a teacher profile before taking attendance.'
+        )
+        return redirect('take_attendance')
+
     # Auto detect current time slot
-    import pytz
-    ist = pytz.timezone('Asia/Kolkata')
-    now = timezone.now().astimezone(ist)
+    now = timezone.localtime()
     current_hour = now.hour
     current_minute = now.minute
     current_time = now.strftime("%I:%M %p")
@@ -456,12 +465,12 @@ def download_report(request, student_id):
 @login_required
 def analytics(request):
     if request.user.is_superuser:
-        teacher = Teacher.objects.first()
+        students = Student.objects.all()
+        subjects = Subject.objects.all()
     else:
         teacher = get_object_or_404(Teacher, user=request.user)
-
-    students = Student.objects.filter(department=teacher.department)
-    subjects = Subject.objects.filter(department=teacher.department)
+        students = Student.objects.filter(department=teacher.department)
+        subjects = Subject.objects.filter(department=teacher.department)
 
     low_attendance = []
     all_student_data = []

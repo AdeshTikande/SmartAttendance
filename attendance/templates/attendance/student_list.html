@@ -32,10 +32,10 @@
             <div class="col-md-3">
                 <select name="face" class="form-control">
                     <option value="">All Students</option>
-                    <option value="encoded" {% if face_filter=='encoded' %}selected{% endif %}>
+                    <option value="encoded" {% if face_filter == 'encoded' %}selected{% endif %}>
                         Face Encoded ✅
                     </option>
-                    <option value="pending" {% if face_filter=='pending' %}selected{% endif %}>
+                    <option value="pending" {% if face_filter == 'pending' %}selected{% endif %}>
                         Photo Pending ⚠️
                     </option>
                 </select>
