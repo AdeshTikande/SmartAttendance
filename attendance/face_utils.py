@@ -1,18 +1,12 @@
-import json
-import numpy as np
-import cv2
-import os
-import shutil
-from deepface import DeepFace
-from .models import Student, Attendance
-from .notifications import notify_attendance_marked
-
 try:
     from deepface import DeepFace
     DEEPFACE_AVAILABLE = True
 except ImportError:
     DEEPFACE_AVAILABLE = False
     print("DeepFace not available - face recognition disabled")
+
+from .models import Student, Attendance
+from .notifications import notify_attendance_marked
 
 
 def encode_student_face(student):

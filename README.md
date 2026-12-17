@@ -93,20 +93,13 @@ SmartAttendance/
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/yourusername/SmartAttendance.git
+git clone https://github.com/AdeshTikande/SmartAttendance.git
 cd SmartAttendance
 ```
 
 ### 2. Install Dependencies
 ```bash
-pip install django
-pip install deepface
-pip install opencv-python
-pip install tensorflow
-pip install twilio
-pip install reportlab
-pip install openpyxl
-pip install tf-keras
+pip install -r requirements.txt
 ```
 
 ### 3. Configure Settings
@@ -140,24 +133,21 @@ python manage.py runserver
 
 Visit: `http://127.0.0.1:8000`
 
+## 🚀 Deploy a demo to Render
+
+1. In Render, create a new Blueprint from this repository and select `render.yaml`.
+2. Enter a unique `DJANGO_SUPERUSER_USERNAME` and a strong `DJANGO_SUPERUSER_PASSWORD` when prompted.
+3. Deploy the Blueprint and open the generated `onrender.com` URL.
+
+The Blueprint uses an ephemeral SQLite database and media directory; attendance records and uploaded files can be lost when the free service restarts or redeploys. The deployed database starts empty and does not use the checked-in development database or media directory. Use a persistent database and file storage before using real student information. WhatsApp credentials are optional and can be added as Render environment variables.
+
+Face recognition is currently a placeholder in `attendance/face_utils.py`; the demo can be deployed, but group-photo matching is not implemented.
+
 ---
 
-## 👥 Default Credentials
+## 👥 Accounts
 
-### Admin
-| Username | Password |
-|----------|----------|
-| admin | admin123 |
-
-### Teachers (TE-B Department)
-| Username | Teacher | Password |
-|----------|---------|----------|
-| skm | SKM | teacher123 |
-| spm | SPM | teacher123 |
-| pib | PIB | teacher123 |
-| gn | Dr. Geetika Narang | teacher123 |
-| rrk | RRK | teacher123 |
-| syk | Swati Mohite | teacher123 |
+The Render deployment creates the administrator account configured during Blueprint setup. No default credentials are used.
 
 ---
 
